@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddho's Biryani House | Vivid Red & Golden Theme</title>
+  <meta name="description"
+    content="Authentic Kolkata Dum Biryani and North Indian delicacies. Order online via WhatsApp with real food images.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i><span id="toast-text">Added to feast
+      tray!</span></div>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bowl-rice"></i> Your Feast Tray <span id="cart-count-title"
+          style="color:var(--gold);">(0)</span></h3>
+      <button class="cart-close" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <i class="fa-solid fa-bowl-food"></i>
+        <p>Your feast tray is empty.<br>Add some royal dishes!</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-subtotal">
+        <span>Total Payable</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+      <div class="cart-fields">
+        <input type="text" id="cust-name" placeholder="Your Full Name *">
+        <input type="tel" id="cust-phone" placeholder="Phone / WhatsApp Number *">
+        <input type="text" id="cust-addr" placeholder="Delivery Address & Area *">
+      </div>
+      <button class="btn-whatsapp-order" id="place-order-btn">
+        <i class="fa-brands fa-whatsapp"></i> Send Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <i class="fa-solid fa-crown"></i>
+        Siddho's <em>Biryani</em>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#menu">Royal Menu (6)</a>
+        <a href="#about">Our Heritage</a>
+        <a href="#contact">Table Reservation</a>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-toggle-btn" id="cart-toggle">
+          <i class="fa-solid fa-bag-shopping"></i> Feast Tray
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fa-solid fa-utensils"></i> Authentic Kolkata Nawabi Recipe</div>
+      <h1>Royal Taste.<br><span>Slow Cooked</span><br>in <em>Clay Handis.</em></h1>
+      <p>Prepared with aged 2-year Dehradun basmati rice, tender farm-fresh meats, secret saffron spice blend from
+        Lucknow, and the iconic Kolkata golden potato.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-gold"><i class="fa-solid fa-book-open"></i> Explore 6 Royal Dishes</a>
+        <a href="#contact" class="btn-red"><i class="fa-solid fa-calendar-check"></i> Book Table</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs">
+          <strong>100%</strong>
+          <small>Halal Meat</small>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs">
+          <strong>45 Min</strong>
+          <small>Hot Delivery</small>
+        </div>
+        <div class="hs-div"></div>
+        <div class="hs">
+          <strong>4.8 ★</strong>
+          <small>Customer Rating</small>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=1000&auto=format&fit=crop"
+          alt="Signature Kolkata Chicken Dum Biryani">
+        <div class="hero-float-badge">
+          <div class="float-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="float-text">
+            <strong>Dum Cooked</strong>
+            <small>Sealed with Dough</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Exclusive Selection</div>
+        <h2>Our <span>Signature 6</span> Menu</h2>
+        <p>Every single dish in our 6-item curated menu is freshly cooked in limited batches using authentic ingredients
+          and served piping hot.</p>
+      </div>
+      <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-btn active" data-cat="all"><i class="fa-solid fa-utensils"></i> All 6 Dishes</button>
+        <button class="cat-btn" data-cat="biryani"><i class="fa-solid fa-bowl-rice"></i> Dum Biryani</button>
+        <button class="cat-btn" data-cat="sides"><i class="fa-solid fa-fire"></i> Tandoori Starters</button>
+        <button class="cat-btn" data-cat="drinks"><i class="fa-solid fa-glass-water"></i> Royal Drinks</button>
+        <button class="cat-btn" data-cat="desserts"><i class="fa-solid fa-ice-cream"></i> Sweet Endings</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container about-inner">
+      <div class="about-visual">
+        <div class="about-art-card">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1000&auto=format&fit=crop"
+            alt="Chef Preparing Royal Dum Biryani">
+        </div>
+        <div class="about-badge-float">
+          <span>Est. Since</span>
+          <strong>1988</strong>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="tag">Heritage & Craft</div>
+        <h2>The Art of <span>Kolkata Dum Biryani</span></h2>
+        <p>Originating from the royal kitchens of Awadh and perfected in Bengal, our biryani relies on pure desi ghee,
+          hand-ground spices, and patience. Each handi is sealed with flour dough and simmered over charcoal for hours
+          to lock in every drop of moisture and aroma.</p>
+        <div class="about-features">
+          <div class="af"><i class="fa-solid fa-check"></i> Pure Desi Cow Ghee</div>
+          <div class="af"><i class="fa-solid fa-check"></i> No Artificial Colors</div>
+          <div class="af"><i class="fa-solid fa-check"></i> Aged Extra Long Basmati</div>
+          <div class="af"><i class="fa-solid fa-check"></i> Organic Kashmir Saffron</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Dine-In & Orders</div>
+        <h2>Visit Or <span>Order Online</span></h2>
+        <p>Experience our royal hospitality in person or get piping hot biryani delivered straight to your doorstep
+          across the city.</p>
+      </div>
+      <div class="contact-grid">
+        <a href="tel:8900415759" class="c-card"><i class="fa-solid fa-phone"></i>
+          <div><strong>Call Restaurant</strong><small>8900415759</small></div>
+        </a>
+        <a href="https://wa.me/918900415759" class="c-card wa-c" target="_blank"><i class="fa-brands fa-whatsapp"></i>
+          <div><strong>WhatsApp Order</strong><small>+91 8900415759</small></div>
+        </a>
+        <div class="c-card"><i class="fa-solid fa-clock"></i>
+          <div><strong>Opening Hours</strong><small>11:30 AM – 11:30 PM</small></div>
+        </div>
+        <div class="c-card"><i class="fa-solid fa-map-location-dot"></i>
+          <div><strong>Restaurant Location</strong><small>Park Street Area, Kolkata</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><i class="fa-solid fa-crown"></i> Siddho's Biryani House</div>
+      <p>© 2026 Siddho's Biryani House · Powered by <a href="../siddho-crm-website/index.html">Siddho CRM</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
