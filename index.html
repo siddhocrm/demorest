@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Siddho's Biryani House | Vivid Red & Golden Theme</title>
+  <title>Siddho's Biryani Demo | Authentic Kolkata Biryani</title>
   <meta name="description"
     content="Authentic Kolkata Dum Biryani and North Indian delicacies. Order online via WhatsApp with real food images.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +47,8 @@
         <input type="tel" id="cust-phone" placeholder="Phone / WhatsApp Number *">
         <input type="text" id="cust-addr" placeholder="Delivery Address & Area *">
       </div>
-      <button class="btn-whatsapp-order" id="place-order-btn">
-        <i class="fa-brands fa-whatsapp"></i> Send Order via WhatsApp
+      <button class="btn-place-order" id="place-order-btn">
+        <i class="fa-solid fa-check-circle"></i> Place Order
       </button>
     </div>
   </aside>
@@ -58,12 +58,13 @@
     <div class="nav-inner">
       <a class="brand" href="#">
         <i class="fa-solid fa-crown"></i>
-        Siddho's <em>Biryani</em>
+        Siddho's <em>Biryani</em> Demo
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="#menu">Royal Menu (6)</a>
+        <a href="#menu">Royal Menu (12)</a>
         <a href="#about">Our Heritage</a>
         <a href="#contact">Table Reservation</a>
+        <a href="admin.html" target="_blank" style="color: var(--gold-dk);"><i class="fa-solid fa-lock"></i> Admin</a>
       </div>
       <div class="nav-actions">
         <button class="cart-toggle-btn" id="cart-toggle">
@@ -80,11 +81,11 @@
     <div class="hero-bg"></div>
     <div class="hero-content">
       <div class="hero-tag"><i class="fa-solid fa-utensils"></i> Authentic Kolkata Nawabi Recipe</div>
-      <h1>Royal Taste.<br><span>Slow Cooked</span><br>in <em>Clay Handis.</em></h1>
+      <h1>Royal Taste.<br><span>Slow Cooked</span> in <em>Clay Handis.</em></h1>
       <p>Prepared with aged 2-year Dehradun basmati rice, tender farm-fresh meats, secret saffron spice blend from
         Lucknow, and the iconic Kolkata golden potato.</p>
       <div class="hero-btns">
-        <a href="#menu" class="btn-gold"><i class="fa-solid fa-book-open"></i> Explore 6 Royal Dishes</a>
+        <a href="#menu" class="btn-gold"><i class="fa-solid fa-book-open"></i> Explore 12 Royal Dishes</a>
         <a href="#contact" class="btn-red"><i class="fa-solid fa-calendar-check"></i> Book Table</a>
       </div>
       <div class="hero-stats">
@@ -106,14 +107,14 @@
     </div>
     <div class="hero-visual">
       <div class="hero-img-card">
-        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=1000&auto=format&fit=crop"
+        <img src="images/hero_biryani.png"
           alt="Signature Kolkata Chicken Dum Biryani">
-        <div class="hero-float-badge">
-          <div class="float-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
-          <div class="float-text">
-            <strong>Dum Cooked</strong>
-            <small>Sealed with Dough</small>
-          </div>
+      </div>
+      <div class="hero-float-badge">
+        <div class="float-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+        <div class="float-text">
+          <strong>Dum Cooked</strong>
+          <small>Sealed with Dough</small>
         </div>
       </div>
     </div>
@@ -124,12 +125,12 @@
     <div class="container">
       <div class="section-head">
         <div class="tag">Exclusive Selection</div>
-        <h2>Our <span>Signature 6</span> Menu</h2>
-        <p>Every single dish in our 6-item curated menu is freshly cooked in limited batches using authentic ingredients
+        <h2>Our <span>Signature 12</span> Menu</h2>
+        <p>Every single dish in our 12-item curated menu is freshly cooked in limited batches using authentic ingredients
           and served piping hot.</p>
       </div>
       <div class="cat-tabs" id="cat-tabs">
-        <button class="cat-btn active" data-cat="all"><i class="fa-solid fa-utensils"></i> All 6 Dishes</button>
+        <button class="cat-btn active" data-cat="all"><i class="fa-solid fa-utensils"></i> All 12 Dishes</button>
         <button class="cat-btn" data-cat="biryani"><i class="fa-solid fa-bowl-rice"></i> Dum Biryani</button>
         <button class="cat-btn" data-cat="sides"><i class="fa-solid fa-fire"></i> Tandoori Starters</button>
         <button class="cat-btn" data-cat="drinks"><i class="fa-solid fa-glass-water"></i> Royal Drinks</button>
@@ -144,7 +145,7 @@
     <div class="container about-inner">
       <div class="about-visual">
         <div class="about-art-card">
-          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1000&auto=format&fit=crop"
+          <img src="images/about_chef.png"
             alt="Chef Preparing Royal Dum Biryani">
         </div>
         <div class="about-badge-float">
@@ -181,8 +182,8 @@
         <a href="tel:8900415759" class="c-card"><i class="fa-solid fa-phone"></i>
           <div><strong>Call Restaurant</strong><small>8900415759</small></div>
         </a>
-        <a href="https://wa.me/918900415759" class="c-card wa-c" target="_blank"><i class="fa-brands fa-whatsapp"></i>
-          <div><strong>WhatsApp Order</strong><small>+91 8900415759</small></div>
+        <a href="mailto:hello@siddhosbiryani.com" class="c-card"><i class="fa-solid fa-envelope"></i>
+          <div><strong>Email Support</strong><small>hello@siddhosbiryani.com</small></div>
         </a>
         <div class="c-card"><i class="fa-solid fa-clock"></i>
           <div><strong>Opening Hours</strong><small>11:30 AM – 11:30 PM</small></div>

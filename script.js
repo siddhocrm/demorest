@@ -10,7 +10,7 @@ const MENU = [
     desc: 'Slow-cooked aromatic aged basmati layered with tender marinated chicken piece, golden fried onions, and the iconic Kolkata golden potato.',
     price: 180,
     type: 'nonveg',
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=800&auto=format&fit=crop'
+    image: 'images/chicken_biryani.png'
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const MENU = [
     desc: 'Succulent juicy mutton chunks dum-cooked in sealed clay handi with saffron-infused basmati, secret royal spices from Lucknow, and boiled egg.',
     price: 260,
     type: 'nonveg',
-    image: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=800&auto=format&fit=crop'
+    image: 'images/mutton_biryani.png'
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ const MENU = [
     desc: 'Garden-fresh seasonal vegetables and soft paneer cubes simmered with fragrant basmati, pure desi ghee, rose water, and whole cardamom.',
     price: 140,
     type: 'veg',
-    image: 'https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?q=80&w=800&auto=format&fit=crop'
+    image: 'images/veg_biryani.png'
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ const MENU = [
     desc: 'Boneless chicken thighs marinated overnight in hung curd and red Kashmiri chili, roasted to smoky perfection over glowing charcoal.',
     price: 160,
     type: 'nonveg',
-    image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?q=80&w=800&auto=format&fit=crop'
+    image: 'images/chicken_tikka.png'
   },
   {
     id: 5,
@@ -46,7 +46,7 @@ const MENU = [
     desc: 'Thick, creamy hand-churned yoghurt drink infused with sweet organic rose syrup, crushed pistachios, and pure Kashmir saffron strands.',
     price: 65,
     type: 'veg',
-    image: 'https://images.unsplash.com/photo-1571006682668-8092a488c9a3?q=80&w=800&auto=format&fit=crop'
+    image: 'images/sweet_lassi.png'
   },
   {
     id: 6,
@@ -55,7 +55,61 @@ const MENU = [
     desc: 'Melt-in-your-mouth khoya dumplings deep-fried to a golden brown and soaked warm in cardamom-saffron sugar syrup.',
     price: 50,
     type: 'veg',
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?q=80&w=800&auto=format&fit=crop'
+    image: 'images/gulab_jamun.png'
+  },
+  {
+    id: 7,
+    cat: 'biryani',
+    name: 'Kolkata Special Egg Dum Biryani',
+    desc: 'The classic Kolkata biryani with two hard-boiled eggs, our signature golden potato, and fragrant long-grain basmati rice.',
+    price: 130,
+    type: 'nonveg',
+    image: 'images/egg_biryani.png'
+  },
+  {
+    id: 8,
+    cat: 'sides',
+    name: 'Kolkata Chicken Chaap',
+    desc: 'A decadent Awadhi-style dish featuring a whole chicken leg slow-cooked in a rich, oily poppy seed and cashew gravy.',
+    price: 150,
+    type: 'nonveg',
+    image: 'images/chicken_chaap.png'
+  },
+  {
+    id: 9,
+    cat: 'sides',
+    name: 'Melt-in-Mouth Mutton Galouti Kebab (4 Pcs)',
+    desc: 'Finely minced mutton mixed with raw papaya and secret spices, shallow fried in pure ghee until incredibly soft and smoky.',
+    price: 220,
+    type: 'nonveg',
+    image: 'images/mutton_galouti.png'
+  },
+  {
+    id: 10,
+    cat: 'sides',
+    name: 'Crispy Bhetki Fish Fry (2 Pcs)',
+    desc: 'Fresh Bhetki fish fillets coated in a crunchy breadcrumb crust, deep fried to golden perfection and served with kasundi.',
+    price: 190,
+    type: 'nonveg',
+    image: 'images/fish_fry.png'
+  },
+  {
+    id: 11,
+    cat: 'drinks',
+    name: 'Classic Fresh Lime Soda',
+    desc: 'Sweet and salty icy lemon soda mixed with roasted cumin powder, chaat masala, and fresh mint leaves for a refreshing burst.',
+    price: 45,
+    type: 'veg',
+    image: 'images/fresh_lime.png'
+  },
+  {
+    id: 12,
+    cat: 'desserts',
+    name: 'Zafrani Shahi Tukda',
+    desc: 'Rich bread pudding dessert of fried bread slices soaked in hot milk with spices, including saffron and cardamom.',
+    price: 80,
+    type: 'veg',
+    image: 'images/shahi_tukda.jpg'
   }
 ];
 
@@ -197,35 +251,95 @@ function renderCart() {
   `).join('');
 }
 
-// ── WhatsApp Checkout ────────────────────────────────────────
-placeOrderBtn.addEventListener('click', () => {
+// ── Order Checkout (Google Sheets Integration) ──────────────────
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkyIf2qicvX7iWTdj8SWS_Pq_90yK8YBIJT52qRCRyIanutsfSi82uyLR0L9insgYX/exec'; // Google Apps Script Web App URL
+
+placeOrderBtn.addEventListener('click', async () => {
   const name = document.getElementById('cust-name').value.trim();
   const phone = document.getElementById('cust-phone').value.trim();
   const addr = document.getElementById('cust-addr').value.trim();
 
   if (!name) { alert('Please enter your full name.'); return; }
-  if (!phone) { alert('Please enter your contact phone/WhatsApp number.'); return; }
+  if (!phone) { alert('Please enter your contact phone number.'); return; }
   if (!addr) { alert('Please enter your delivery area/address.'); return; }
+  if (cart.length === 0) { alert('Your tray is empty!'); return; }
+
+  const originalBtnText = placeOrderBtn.innerHTML;
+  placeOrderBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Placing Order...';
+  placeOrderBtn.style.pointerEvents = 'none';
+  placeOrderBtn.style.opacity = '0.7';
 
   const totalAmount = cart.reduce((s, c) => s + c.price * c.qty, 0);
-  const orderLines = cart.map(c => `• *${c.name}* × ${c.qty} = ₹${c.price * c.qty}`).join('\n');
+  const orderDetails = cart.map(c => `${c.name} (x${c.qty}) = ₹${c.price * c.qty}`).join(' | ');
 
-  const msg = `👑 *New Royal Biryani Order — Siddho's Biryani House*\n\n👤 Customer: *${name}*\n📱 Phone/WA: ${phone}\n📍 Delivery Area: ${addr}\n\n*Ordered Dishes:*\n${orderLines}\n\n💰 *Total Payable: ₹${totalAmount}*\n\nPlease confirm order acceptance and estimated delivery time!`;
+  const orderId = 'ORD-' + Math.floor(Math.random() * 90000 + 10000);
+  
+  const formData = new FormData();
+  formData.append('action', 'create');
+  formData.append('Order ID', orderId);
+  formData.append('Name', name);
+  formData.append('Phone', phone);
+  formData.append('Address', addr);
+  formData.append('Order Details', orderDetails);
+  formData.append('Total Amount', '₹' + totalAmount);
+  formData.append('Timestamp', new Date().toLocaleString());
 
-  window.open(`https://wa.me/918900415759?text=${encodeURIComponent(msg)}`, '_blank');
+  try {
+    if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+      console.warn("Google Script URL is not set. Order submission simulated.");
+      await new Promise(r => setTimeout(r, 1000)); // Simulate network delay
+    } else {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      });
+    }
+    
+    showToast('Order placed successfully!');
+    cart.length = 0; // Clear cart
+    renderCart();
+    closeCartSidebar();
+    
+    // Clear inputs
+    document.getElementById('cust-name').value = '';
+    document.getElementById('cust-phone').value = '';
+    document.getElementById('cust-addr').value = '';
+
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('There was a problem placing your order. Please try again or contact us via email.');
+  } finally {
+    placeOrderBtn.innerHTML = originalBtnText;
+    placeOrderBtn.style.pointerEvents = 'auto';
+    placeOrderBtn.style.opacity = '1';
+  }
 });
 
 // ── Sidebar Controls ─────────────────────────────────────────
-cartToggleBtn.addEventListener('click', () => { cartSidebar.classList.add('open'); cartOverlay.classList.add('open'); });
+cartToggleBtn.addEventListener('click', () => { 
+  cartSidebar.classList.add('open'); 
+  cartOverlay.classList.add('open'); 
+  
+  // Close mobile nav menu if it's open
+  const links = document.getElementById('nav-links');
+  if (links) links.classList.remove('active');
+  
+  // Hide toast if it's currently showing
+  if (toast) toast.classList.remove('show');
+});
 cartCloseBtn.addEventListener('click', closeCartSidebar);
 cartOverlay.addEventListener('click', closeCartSidebar);
 function closeCartSidebar() { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('open'); }
 
 // ── Toast Helper ──────────────────────────────────────────────
+let toastTimeout;
 function showToast(msg) {
   toastText.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2600);
+  
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 1500); // Shorter duration
 }
 
 // ── Navbar Scroll & Hamburger ─────────────────────────────────
@@ -234,21 +348,18 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 const hamburger = document.getElementById('hamburger');
-if (hamburger) {
+const navLinksContainer = document.getElementById('nav-links');
+
+if (hamburger && navLinksContainer) {
   hamburger.addEventListener('click', () => {
-    const links = document.getElementById('nav-links');
-    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
-    if (links.style.display === 'flex') {
-      links.style.position = 'absolute';
-      links.style.top = '100%';
-      links.style.left = '0';
-      links.style.right = '0';
-      links.style.background = '#ffffff';
-      links.style.padding = '18px 24px';
-      links.style.flexDirection = 'column';
-      links.style.boxShadow = '0 12px 30px rgba(153,27,27,0.15)';
-      links.style.borderBottom = '2px solid var(--border)';
-    }
+    navLinksContainer.classList.toggle('active');
+  });
+  
+  // Close menu when a link is clicked
+  navLinksContainer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinksContainer.classList.remove('active');
+    });
   });
 }
 
